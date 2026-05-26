@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お問い合わせ | 水準測量手簿</title>
+<meta name="description" content="水準測量手簿アプリへのお問い合わせ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1A2B;--paper:#FAF7F0;--grid:#D6CFB8;
+    --bl:#1F4F8B;--bl-d:#0F3A6F;--ac:#C8702B;--gn:#3A7D44;--rd:#A33;
+    --tx:#1A1A1A;--tx2:#555;--tx3:#888;--bd:#CFC8B5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Sans JP',sans-serif;color:var(--tx);background:var(--paper);line-height:1.8;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;z-index:-1;
+    background:linear-gradient(var(--grid) 0.5px,transparent 0.5px) 0 0/24px 24px,
+               linear-gradient(90deg,var(--grid) 0.5px,transparent 0.5px) 0 0/24px 24px,var(--paper);
+    opacity:.4;pointer-events:none}
+  a{color:var(--bl);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:rgba(250,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:50}
+  .hdr-inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-family:'DM Serif Display',serif;font-size:22px;color:var(--ink);font-weight:400;display:flex;align-items:center;gap:10px}
+  .logo::before{content:'';display:inline-block;width:28px;height:28px;
+    background:linear-gradient(135deg,var(--bl) 0%,var(--bl-d) 100%);
+    clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+  nav{display:flex;gap:22px;font-size:14px}
+  nav a{color:var(--tx2);font-weight:500}
+  nav a:hover{color:var(--bl)}
+
+  main{max-width:720px;margin:0 auto;padding:60px 24px}
+  .page-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--ac);margin-bottom:10px;text-align:center}
+  h1{font-family:'DM Serif Display',serif;font-size:clamp(34px,5vw,48px);font-weight:400;color:var(--ink);text-align:center;line-height:1.2;margin-bottom:14px}
+  .lead{text-align:center;color:var(--tx2);font-size:15px;margin-bottom:40px}
+
+  .contact-card{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:32px;margin-bottom:24px}
+  .contact-card h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .contact-card h2::before{content:'';display:inline-block;width:6px;height:22px;background:var(--bl);border-radius:2px}
+  .contact-card p{font-size:14px;color:var(--tx2);margin-bottom:14px}
+
+  /* フォーム */
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .form-group label .req{color:var(--rd);margin-left:4px;font-size:11px}
+  .form-group label .opt{color:var(--tx3);margin-left:4px;font-size:11px;font-weight:400}
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group select,
+  .form-group textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;
+    font-family:inherit;font-size:14px;background:#fff;color:var(--tx);
+    transition:border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus{
+    outline:none;border-color:var(--bl);box-shadow:0 0 0 3px rgba(31,79,139,.15);
+  }
+  .form-group textarea{min-height:140px;resize:vertical;line-height:1.6}
+  .form-group .hint{font-size:11px;color:var(--tx3);margin-top:4px;line-height:1.5}
+  .radio-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .radio-group label{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+    background:var(--paper);border:1px solid var(--bd);border-radius:99px;
+    font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;
+    margin-bottom:0;
+  }
+  .radio-group label:hover{background:#fff;border-color:var(--bl)}
+  .radio-group input[type="radio"]{margin:0;cursor:pointer}
+  .radio-group input[type="radio"]:checked + span{color:var(--bl);font-weight:700}
+  .radio-group label:has(input:checked){background:#E3ECF7;border-color:var(--bl)}
+
+  .submit-row{display:flex;gap:12px;align-items:center;margin-top:24px}
+  button[type="submit"]{
+    background:var(--bl);color:#fff;border:none;padding:14px 32px;border-radius:6px;
+    font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+    box-shadow:0 4px 12px rgba(31,79,139,.3);transition:transform .15s,box-shadow .15s;
+  }
+  button[type="submit"]:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(31,79,139,.4)}
+  button[type="submit"]:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+  .status-msg{margin-top:16px;padding:14px 18px;border-radius:6px;font-size:14px;display:none}
+  .status-msg.success{display:block;background:#E7F4D9;border-left:4px solid var(--gn);color:#1A4A22}
+  .status-msg.error{display:block;background:#FFE5E5;border-left:4px solid var(--rd);color:#8B1A1A}
+
+  .checklist{background:#FFF9E6;border-left:4px solid var(--ac);padding:18px 22px;border-radius:4px;margin-top:20px}
+  .checklist h3{font-size:14px;font-weight:700;color:var(--ac);margin-bottom:10px}
+  .checklist ul{margin:0 0 0 22px;font-size:13px;color:var(--tx2)}
+  .checklist li{margin-bottom:6px}
+
+  .response-note{background:#E3ECF7;border-left:4px solid var(--bl);padding:14px 18px;border-radius:4px;margin-top:20px;font-size:13px;color:var(--tx2)}
+  .response-note b{color:var(--bl)}
+
+  .topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+  .topic{background:#fff;border:1px solid var(--bd);border-left:3px solid var(--gn);border-radius:6px;padding:14px 16px}
+  .topic h4{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .topic p{font-size:12px;color:var(--tx2);line-height:1.6;margin:0}
+
+  .faq-link{text-align:center;margin-top:30px;padding:20px;background:#fff;border:1px dashed var(--bd);border-radius:8px}
+  .faq-link p{font-size:14px;color:var(--tx2);margin-bottom:8px}
+  .faq-link a{font-weight:700;color:var(--bl)}
+
+  footer{background:var(--ink);color:#A8B5C6;padding:40px 24px;text-align:center;font-size:13px;margin-top:60px}
+  footer .ft-links{margin-bottom:14px}
+  footer .ft-links a{color:#D4DCE6;margin:0 12px;font-weight:500}
+  footer small{color:#7886A0}
+
+  @media (max-width:640px){
+    .hdr-inner{padding:12px 16px}
+    nav{gap:12px;font-size:12px}
+    main{padding:40px 16px}
+    .contact-card{padding:24px 20px}
+    .submit-row{flex-direction:column;align-items:stretch}
+    button[type="submit"]{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <a class="logo" href="index.html">水準測量手簿</a>
+    <nav>
+      <a href="index.html">トップ</a>
+      <a href="privacy.html">プライバシー</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-tag">CONTACT</div>
+  <h1>お問い合わせ</h1>
+  <p class="lead">不具合報告・ご質問・ご要望など、お気軽にご連絡ください。</p>
+
+  <!-- 問い合わせフォーム -->
+  <div class="contact-card">
+    <h2>📝 お問い合わせフォーム</h2>
+    <p>下記フォームから送信してください。返信が必要な場合は<b>メールアドレスを正しくご入力ください</b>。</p>
+
+    <form id="contact-form" action="https://formspree.io/f/mjgzajkn" method="POST">
+      <div class="form-group">
+        <label for="name">お名前 <span class="opt">(任意)</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="例: 山田 太郎">
+      </div>
+
+      <div class="form-group">
+        <label for="email">メールアドレス <span class="req">必須</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="例: your-email@example.com">
+        <div class="hint">返信が届くアドレスを正確にご記入ください</div>
+      </div>
+
+      <div class="form-group">
+        <label>お問い合わせ種別 <span class="req">必須</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="category" value="不具合報告" required><span>🐛 不具合報告</span></label>
+          <label><input type="radio" name="category" value="ご質問"><span>❓ ご質問</span></label>
+          <label><input type="radio" name="category" value="ご要望"><span>💡 ご要望</span></label>
+          <label><input type="radio" name="category" value="その他"><span>📩 その他</span></label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="device">端末名 <span class="opt">(不具合報告の場合は記入推奨)</span></label>
+        <input type="text" id="device" name="device" placeholder="例: Pixel 7、Galaxy S22、Xperia 1 IV">
+      </div>
+
+      <div class="form-group">
+        <label for="android_ver">Androidバージョン <span class="opt">(同上)</span></label>
+        <input type="text" id="android_ver" name="android_version" placeholder="例: Android 14">
+      </div>
+
+      <div class="form-group">
+        <label for="app_ver">アプリのバージョン <span class="opt">(同上)</span></label>
+        <input type="text" id="app_ver" name="app_version" placeholder="例: 1.5.43(設定画面下部に表示)">
+      </div>
+
+      <div class="form-group">
+        <label for="message">お問い合わせ内容 <span class="req">必須</span></label>
+        <textarea id="message" name="message" required placeholder="不具合報告の場合は再現手順を、ご要望の場合は具体的な希望をご記入ください。"></textarea>
+        <div class="hint">スクリーンショットなど画像を添付したい場合は、Google Drive等にアップロードしてURLを本文にお書きください。</div>
+      </div>
+
+      <!-- Honeypot (スパムボット対策・ユーザーには見えない) -->
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+      <!-- 件名(Formspreeで自動的に件名になる) -->
+      <input type="hidden" name="_subject" value="【水準測量手簿】お問い合わせ">
+
+      <div class="submit-row">
+        <button type="submit" id="submit-btn">📤 送信する</button>
+        <div style="font-size:11px;color:var(--tx3);line-height:1.5">送信ボタンを押すと内容が開発者に届きます。<br>ご記入いただいたメールアドレスは返信目的のみに使用します。</div>
+      </div>
+
+      <div id="status-success" class="status-msg success">
+        ✓ <b>送信完了しました。</b>ご連絡ありがとうございます。返信が必要な内容の場合、数日〜1週間程度でご返信いたします。土日祝日は対応が遅れる場合があります。
+      </div>
+      <div id="status-error" class="status-msg error">
+        ✗ <b>送信エラーが発生しました。</b>恐れ入りますがしばらく時間をおいて再度お試しください。何度試しても送信できない場合は、お手数ですがFAQをご確認の上、しばらく経ってからもう一度お試しください。
+      </div>
+    </form>
+
+    <div class="response-note">
+      <b>📅 返信について</b><br>
+      個人開発のため、返信に <b>数日〜1週間程度</b> いただく場合があります。お急ぎの場合や緊急性の高い不具合の場合は、お問い合わせ種別で「不具合報告」を選び、内容の冒頭に【緊急】とお書きください。土日祝日は対応が遅れる場合があります。
+    </div>
+
+    <div class="checklist">
+      <h3>📋 不具合報告時のお願い</h3>
+      <p style="font-size:12px;color:var(--tx2);margin-bottom:8px">迅速な対応のため、以下の情報を入れていただけると助かります:</p>
+      <ul>
+        <li><b>端末名</b>(例: Pixel 7、Galaxy S22、Xperia 1 IV)</li>
+        <li><b>Androidバージョン</b>(例: Android 14)</li>
+        <li><b>アプリのバージョン</b>(設定画面下部に表示。例: 1.5.43)</li>
+        <li><b>不具合の再現手順</b>(どのページで・どの操作をしたら・何が起きたか)</li>
+        <li>音声入力・Bluetoothガジェット関連の不具合の場合は、お使いの機器名と機種・型番</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <h2>💬 よくあるお問い合わせ</h2>
+    <p>以下の項目はトップページのFAQで詳しく解説しています。送信前に先にご確認いただけると、より早く解決できる場合があります。</p>
+    <div class="topics-grid">
+      <div class="topic">
+        <h4>機種変更時のデータ移行</h4>
+        <p>「データ送信(JSON)」で出力→新端末で「データ受信(JSON)」</p>
+      </div>
+      <div class="topic">
+        <h4>Pro版の購入復元</h4>
+        <p>同じGoogleアカウントで「購入を復元」</p>
+      </div>
+      <div class="topic">
+        <h4>音声入力が動かない</h4>
+        <p>Google音声認識のインストール確認、端末の音声入力設定</p>
+      </div>
+      <div class="topic">
+        <h4>Bluetoothボタン未反応</h4>
+        <p>他音楽アプリの停止、外部ボタン学習機能の利用</p>
+      </div>
+      <div class="topic">
+        <h4>「競合するバージョン」エラー</h4>
+        <p>正式版(Google Play)使用時は発生しません</p>
+      </div>
+      <div class="topic">
+        <h4>計算結果の信頼性</h4>
+        <p>業務利用時は必ずご自身で結果を確認してください</p>
+      </div>
+    </div>
+    <div class="faq-link">
+      <p>その他のご質問は…</p>
+      <a href="index.html#faq">▶ トップページの FAQ をご覧ください</a>
+    </div>
+  </div>
+
+  <div class="contact-card" style="background:#FFE5E5;border-left:4px solid var(--rd)">
+    <h2 style="color:var(--rd)">⚠ 対応外のお問い合わせ</h2>
+    <p>恐れ入りますが、以下のお問い合わせには対応いたしかねます:</p>
+    <ul style="margin:8px 0 8px 24px;font-size:13px;color:var(--tx2)">
+      <li>個別の測量業務における計算結果の検証・解釈・指導</li>
+      <li>測量法・規格・基準等の専門的解釈</li>
+      <li>本アプリ以外のソフトウェア・ハードウェアの操作方法</li>
+      <li>機種変更・OS更新で消失したデータの復旧(事前バックアップが必須です)</li>
+      <li>本アプリの計算結果に起因する業務上の損害補償</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-links">
+    <a href="index.html">トップ</a>
+    <a href="contact.html">お問い合わせ</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+  </div>
+  <small>© 2026 水準測量手簿 — Android向け水準測量野帳アプリ</small>
+</footer>
+
+<script>
+  /* Formspreeへの非同期送信
+     ページ遷移せずに完了メッセージを表示する */
+  (function(){
+    var form=document.getElementById('contact-form');
+    var btn=document.getElementById('submit-btn');
+    var msgSuccess=document.getElementById('status-success');
+    var msgError=document.getElementById('status-error');
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      /* 状態リセット */
+      msgSuccess.style.display='none';
+      msgError.style.display='none';
+      btn.disabled=true;
+      btn.textContent='送信中...';
+
+      var data=new FormData(form);
+      fetch(form.action,{
+        method:'POST',
+        body:data,
+        headers:{'Accept':'application/json'}
+      }).then(function(res){
+        if(res.ok){
+          msgSuccess.style.display='block';
+          form.reset();
+          /* スクロールして完了メッセージへ */
+          msgSuccess.scrollIntoView({behavior:'smooth',block:'center'});
+        } else {
+          res.json().then(function(d){
+            msgError.style.display='block';
+            console.error('Formspree error:',d);
+          }).catch(function(){
+            msgError.style.display='block';
+          });
+        }
+      }).catch(function(err){
+        msgError.style.display='block';
+        console.error('Network error:',err);
+      }).finally(function(){
+        btn.disabled=false;
+        btn.textContent='📤 送信する';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
